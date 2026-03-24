@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina EQ — Emotional Intelligence Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF6F0;
+  --beige: #F0E8DC;
+  --warm-white: #FFFDF9;
+  --gold: #C9A96E;
+  --gold-light: #E8D5B0;
+  --gold-dark: #A8824A;
+  --rose: #E8C5B0;
+  --blush: #F5E6E0;
+  --sage: #C8D5C0;
+  --text-dark: #2C2218;
+  --text-mid: #6B5744;
+  --text-light: #A8917A;
+  --card-bg: rgba(255,253,249,0.85);
+  --shadow: 0 8px 40px rgba(44,34,24,0.08);
+  --gold-glow: 0 0 30px rgba(201,169,110,0.25);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── LOADER ─── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--cream);
+  z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+
+.loader-ring {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-light);
+  border-top-color: var(--gold);
+  animation: spin 1.2s linear infinite;
+  position: relative;
+}
+.loader-ring::after {
+  content: '';
+  position: absolute; inset: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.3);
+  border-bottom-color: var(--gold);
+  animation: spin 1.8s linear infinite reverse;
+}
+.loader-text {
+  margin-top: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: var(--text-light);
+  font-style: italic;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+/* ─── CURSOR ─── */
+#cursor {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+  mix-blend-mode: multiply;
+}
+#cursor-ring {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.5);
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9997;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+}
+#cursor.hover { width: 8px; height: 8px; background: var(--gold-dark); }
+#cursor-ring.hover { width: 54px; height: 54px; border-color: var(--gold); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 60px;
+  height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.4s ease, box-shadow 0.4s ease, height 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(250,246,240,0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 30px rgba(44,34,24,0.06);
+  height: 62px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  letter-spacing: 0.05em;
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-logo-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(201,169,110,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(201,169,110,0); }
+}
+.nav-links {
+  display: flex; gap: 40px; list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.nav-links a:hover { color: var(--text-dark); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+  padding: 10px 28px;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  font-family: 'Jost', sans-serif;
+}
+.nav-cta:hover {
+  background: var(--gold);
+  color: white;
+  box-shadow: var(--gold-glow);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(232,197,176,0.3) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 80% at 20% 80%, rgba(200,213,192,0.2) 0%, transparent 50%),
+              linear-gradient(165deg, var(--warm-white) 0%, var(--cream) 50%, var(--beige) 100%);
+}
+.hero-noise {
+  position: absolute; inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Floating Orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orb-1 {
+  width: 420px; height: 420px;
+  right: 8%; top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(201,169,110,0.25);
+  animation: float-orb 6s ease-in-out infinite;
+}
+.orb-2 {
+  width: 300px; height: 300px;
+  right: 14%; top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(201,169,110,0.15);
+  animation: float-orb 6s ease-in-out infinite 0.5s;
+}
+.orb-3 {
+  width: 180px; height: 180px;
+  right: 22%; top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(232,213,176,0.3) 0%, transparent 70%);
+  animation: float-orb 6s ease-in-out infinite 1s;
+}
+.orb-4 {
+  width: 60px; height: 60px;
+  left: 15%; top: 25%;
+  border: 1px solid rgba(201,169,110,0.3);
+  animation: float-sm 4s ease-in-out infinite;
+}
+.orb-5 {
+  width: 30px; height: 30px;
+  left: 8%; bottom: 30%;
+  background: rgba(201,169,110,0.15);
+  animation: float-sm 5s ease-in-out infinite 1s;
+}
+.orb-6 {
+  width: 15px; height: 15px;
+  right: 35%; top: 20%;
+  background: var(--gold-light);
+  animation: float-sm 3.5s ease-in-out infinite 0.5s;
+}
+@keyframes float-orb {
+  0%,100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(calc(-50% - 15px)) translateX(8px); }
+}
+@keyframes float-sm {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 640px;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow-line {
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+.hero-eyebrow-text {
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 500;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5.5vw, 5.2rem);
+  font-weight: 300;
+  line-height: 1.08;
+  color: var(--text-dark);
+  margin-bottom: 28px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-dark);
+}
+.hero-sub {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-mid);
+  font-weight: 300;
+  max-width: 480px;
+  margin-bottom: 48px;
+}
+.hero-actions {
+  display: flex; align-items: center; gap: 28px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+  color: white;
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  cursor: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 20px rgba(168,130,74,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%) skewX(-15deg);
+  transition: transform 0.5s ease;
+}
+.btn-primary:hover::before { transform: translateX(150%) skewX(-15deg); }
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(168,130,74,0.45);
+}
+.btn-primary svg { transition: transform 0.3s ease; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--text-mid);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: color 0.3s;
+  cursor: none;
+}
+.btn-ghost:hover { color: var(--text-dark); }
+.btn-ghost-icon {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-light);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s, border-color 0.3s;
+}
+.btn-ghost:hover .btn-ghost-icon {
+  background: var(--gold-light);
+  border-color: var(--gold);
+}
+
+.hero-stats {
+  margin-top: 64px;
+  display: flex; gap: 48px;
+}
+.hero-stat {}
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--text-dark);
+  line-height: 1;
+}
+.hero-stat-num span { color: var(--gold); }
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* ─── SECTION COMMONS ─── */
+section { padding: 100px 60px; position: relative; overflow: hidden; }
+.section-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 16px;
+}
+.section-eyebrow-line { width: 30px; height: 1px; background: var(--gold); }
+.section-eyebrow-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text-dark);
+}
+.section-title em { font-style: italic; color: var(--gold-dark); }
+.section-sub {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--text-mid);
+  font-weight: 300;
+  max-width: 520px;
+  margin-top: 16px;
+}
+
+/* ─── BENEFITS ─── */
+.benefits { background: var(--warm-white); }
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+.benefit-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(201,169,110,0.15);
+  border-radius: 20px;
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.benefit-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.5s ease;
+}
+.benefit-card:hover { transform: translateY(-6px); box-shadow: var(--shadow), 0 0 40px rgba(201,169,110,0.1); border-color: rgba(201,169,110,0.35); }
+.benefit-card:hover::before { transform: scaleX(1); }
+
+.benefit-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  font-size: 1.6rem;
+  transition: transform 0.4s ease;
+}
+.benefit-card:hover .benefit-icon { transform: scale(1.1) rotate(5deg); }
+.benefit-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+.benefit-desc {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--text-mid);
+  font-weight: 300;
+}
+.benefit-num {
+  position: absolute;
+  top: 28px; right: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: rgba(201,169,110,0.1);
+  line-height: 1;
+  transition: color 0.4s;
+}
+.benefit-card:hover .benefit-num { color: rgba(201,169,110,0.2); }
+
+/* ─── ABOUT ─── */
+.about {
+  background: linear-gradient(160deg, var(--cream) 0%, var(--beige) 100%);
+  display: flex; gap: 80px; align-items: center;
+}
+.about-visual {
+  flex: 0 0 420px;
+  position: relative;
+}
+.about-img-wrap {
+  width: 380px; height: 480px;
+  border-radius: 200px 200px 120px 120px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(160deg, var(--rose) 0%, var(--blush) 50%, var(--gold-light) 100%);
+}
+.about-img-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem;
+  opacity: 0.7;
+}
+.about-ring-1 {
+  position: absolute;
+  width: 440px; height: 440px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.2);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: float-orb 5s ease-in-out infinite;
+}
+.about-ring-2 {
+  position: absolute;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.15);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: float-orb 5s ease-in-out infinite 0.8s;
+}
+.about-badge {
+  position: absolute;
+  bottom: 30px; right: -20px;
+  background: white;
+  border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 16px;
+  padding: 18px 24px;
+  box-shadow: var(--shadow);
+}
+.about-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold-dark);
+  line-height: 1;
+}
+.about-badge-label { font-size: 0.78rem; color: var(--text-light); letter-spacing: 0.08em; }
+
+.about-content { flex: 1; }
+.credentials {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-top: 32px;
+}
+.credential-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,169,110,0.1);
+  border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 0.8rem;
+  color: var(--gold-dark);
+  letter-spacing: 0.08em;
+}
+.about-quote {
+  margin-top: 36px;
+  padding: 28px;
+  background: rgba(255,253,249,0.7);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+}
+.about-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--text-dark);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials { background: var(--warm-white); overflow: hidden; }
+.testimonials-header { text-align: center; margin-bottom: 60px; }
+.testimonials-header .section-sub { margin: 16px auto 0; }
+
+.testimonials-track-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.testimonials-track {
+  display: flex; gap: 28px;
+  width: max-content;
+  animation: scroll-testimonials 40s linear infinite;
+}
+.testimonials-track:hover { animation-play-state: paused; }
+@keyframes scroll-testimonials {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.testimonial-card {
+  width: 380px;
+  background: var(--cream);
+  border: 1px solid rgba(201,169,110,0.12);
+  border-radius: 20px;
+  padding: 36px;
+  flex-shrink: 0;
+  transition: box-shadow 0.3s;
+}
+.testimonial-card:hover { box-shadow: var(--shadow); }
+.testimonial-stars {
+  display: flex; gap: 4px; margin-bottom: 18px;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text-dark);
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 14px;
+}
+.testimonial-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.testimonial-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+.testimonial-role {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+}
+
+/* ─── COURSE MODULES ─── */
+.modules { background: linear-gradient(160deg, var(--beige) 0%, var(--cream) 100%); }
+.modules-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 80px;
+  margin-top: 60px;
+  align-items: start;
+}
+.modules-list { display: flex; flex-direction: column; gap: 4px; }
+.module-tab {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  cursor: none;
+  transition: background 0.3s, transform 0.3s;
+  position: relative;
+}
+.module-tab::before {
+  content: '';
+  position: absolute; left: 0;
+  width: 3px; height: 0;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: height 0.3s ease;
+  top: 50%; transform: translateY(-50%);
+}
+.module-tab.active, .module-tab:hover {
+  background: rgba(201,169,110,0.08);
+}
+.module-tab.active::before { height: 60%; }
+.module-tab-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--gold-light);
+  min-width: 32px;
+  transition: color 0.3s;
+}
+.module-tab.active .module-tab-num, .module-tab:hover .module-tab-num { color: var(--gold); }
+.module-tab-text {}
+.module-tab-title {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  letter-spacing: 0.03em;
+}
+.module-tab-sub {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.module-detail {
+  position: sticky; top: 100px;
+}
+.module-card-active {
+  background: var(--card-bg);
+  border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: var(--shadow);
+}
+.module-card-icon {
+  font-size: 3rem;
+  margin-bottom: 24px;
+}
+.module-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.module-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+.module-card-desc {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-mid);
+  font-weight: 300;
+  margin-bottom: 28px;
+}
+.module-card-topics {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.topic-chip {
+  background: rgba(201,169,110,0.1);
+  border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  color: var(--gold-dark);
+}
+
+/* ─── CTA ─── */
+.cta-section {
+  background: linear-gradient(135deg, #2C2218 0%, #3D2E1E 50%, #2C2218 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.15) 0%, transparent 70%);
+}
+.cta-orb-1 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.1);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: float-orb 7s ease-in-out infinite;
+}
+.cta-orb-2 {
+  position: absolute;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.08);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: float-orb 7s ease-in-out infinite 1s;
+}
+.cta-content { position: relative; z-index: 2; }
+.cta-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+  font-weight: 300;
+  color: var(--warm-white);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.cta-title em { font-style: italic; color: var(--gold-light); }
+.cta-sub {
+  font-size: 1rem;
+  color: rgba(250,246,240,0.6);
+  font-weight: 300;
+  max-width: 500px;
+  margin: 0 auto 48px;
+  line-height: 1.75;
+}
+.cta-actions { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+  color: white;
+  padding: 18px 52px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  cursor: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 24px rgba(201,169,110,0.4);
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%) skewX(-15deg);
+  transition: transform 0.5s ease;
+}
+.btn-gold:hover::before { transform: translateX(150%) skewX(-15deg); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(201,169,110,0.5); }
+.cta-note {
+  font-size: 0.8rem;
+  color: rgba(250,246,240,0.4);
+  letter-spacing: 0.08em;
+  margin-top: 24px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #1E160F;
+  padding: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 24px;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+.footer-links {
+  display: flex; gap: 32px; list-style: none;
+}
+.footer-links a {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(250,246,240,0.4);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold-light); }
+.footer-copy {
+  font-size: 0.78rem;
+  color: rgba(250,246,240,0.25);
+  letter-spacing: 0.08em;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ─── PARALLAX STRIP ─── */
+.parallax-strip {
+  padding: 80px 60px;
+  background: linear-gradient(90deg, var(--blush) 0%, var(--rose) 50%, var(--gold-light) 100%);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.parallax-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(44,34,24,0.7);
+  text-align: center;
+  line-height: 1.4;
+  max-width: 800px;
+  position: relative; z-index: 2;
+}
+.parallax-strip-orb {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(168,130,74,0.2);
+  animation: float-orb 6s ease-in-out infinite;
+}
+.parallax-strip-orb:nth-child(1) { left: -80px; top: 50%; transform: translateY(-50%); }
+.parallax-strip-orb:nth-child(2) { right: -80px; top: 50%; transform: translateY(-50%); }
+
+/* ─── MOBILE ─── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  section { padding: 70px 24px; }
+  .hero { padding: 110px 24px 60px; }
+  .hero-stats { gap: 28px; }
+  .orb-1 { display: none; }
+  .orb-2 { display: none; }
+  .about { flex-direction: column; gap: 48px; }
+  .about-visual { flex: none; width: 100%; }
+  .about-img-wrap { width: 100%; height: 320px; border-radius: 120px; margin: 0 auto; }
+  .about-ring-1, .about-ring-2 { display: none; }
+  .about-badge { right: 10px; }
+  .modules-layout { grid-template-columns: 1fr; }
+  .module-detail { position: static; }
+  footer { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
+}
+@media (max-width: 600px) {
+  .hero-title { font-size: 2.4rem; }
+  .benefit-card { padding: 28px; }
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <p class="loader-text">Awaken your inner wisdom</p>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    Lumina <em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;"> EQ</em>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#modules">Modules</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Join Masterclass</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+  <div class="orb orb-6"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Emotional Intelligence Masterclass</span>
+    </div>
+    <h1 class="hero-title reveal reveal-delay-1">
+      Feel deeply.<br>
+      Lead with <em>grace.</em><br>
+      Live freely.
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      A transformative 8-week journey to master your inner world — manage stress, dissolve anger, and build relationships that truly nourish you.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#cta" class="btn-primary">
+        Join the Masterclass
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#modules" class="btn-ghost">
+        <div class="btn-ghost-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><polygon points="4,2 12,7 4,12" fill="var(--gold-dark)"/></svg>
+        </div>
+        Explore Modules
+      </a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div class="hero-stat">
+        <div class="hero-stat-num">4<span>k+</span></div>
+        <div class="hero-stat-label">Lives Changed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">8</div>
+        <div class="hero-stat-label">Power Modules</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">96<span>%</span></div>
+        <div class="hero-stat-label">Would Recommend</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX STRIP -->
+<div class="parallax-strip">
+  <div class="parallax-strip-orb"></div>
+  <div class="parallax-strip-orb"></div>
+  <p class="parallax-text reveal">"Your emotions are not your enemy. They are the language of your soul — learn to listen."</p>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-eyebrow-text">What You'll Transform</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">Four pillars of your <em>emotional mastery</em></h2>
+  <p class="section-sub reveal reveal-delay-2">Each area has been carefully designed to create lasting, meaningful change from the inside out.</p>
+
+  <div class="benefits-grid">
+    <div class="benefit-card reveal reveal-delay-1">
+      <div class="benefit-num">01</div>
+      <div class="benefit-icon">🌿</div>
+      <h3 class="benefit-title">Handle Stress</h3>
+      <p class="benefit-desc">Discover evidence-based tools to move from chronic overwhelm into calm, regulated presence — even in life's most demanding moments.</p>
+    </div>
+    <div class="benefit-card reveal reveal-delay-2">
+      <div class="benefit-num">02</div>
+      <div class="benefit-icon">🔥</div>
+      <h3 class="benefit-title">Transform Anger</h3>
+      <p class="benefit-desc">Learn to feel your anger without becoming it. Channel its power into healthy boundaries and purposeful action instead of regret.</p>
+    </div>
+    <div class="benefit-card reveal reveal-delay-3">
+      <div class="benefit-num">03</div>
+      <div class="benefit-icon">💫</div>
+      <h3 class="benefit-title">Deepen Relationships</h3>
+      <p class="benefit-desc">Cultivate emotional attunement and empathy to create genuine intimacy — in love, friendship, and professional life.</p>
+    </div>
+    <div class="benefit-card reveal reveal-delay-4">
+      <div class="benefit-num">04</div>
+      <div class="benefit-icon">🌸</div>
+      <h3 class="benefit-title">Master Your Emotions</h3>
+      <p class="benefit-desc">Develop the ability to sit with complex feelings, process them with grace, and respond — not react — to everything life brings.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual reveal">
+    <div class="about-ring-1"></div>
+    <div class="about-ring-2"></div>
+    <div class="about-img-wrap">
+      <div class="about-img-inner">🌺</div>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">12+</div>
+      <div class="about-badge-label">Years of Practice</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-eyebrow reveal">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Your Guide</span>
+    </div>
+    <h2 class="section-title reveal reveal-delay-1">Meet <em>Dr. Priya Verma</em></h2>
+    <p class="section-sub reveal reveal-delay-2">Certified in Emotional Intelligence from Yale, trained in trauma-informed somatic therapy, and a bestselling author — Priya has spent over a decade guiding thousands of women toward emotional freedom and authentic leadership.</p>
+    <div class="credentials reveal reveal-delay-3">
+      <span class="credential-tag">✦ Yale EQ Certified</span>
+      <span class="credential-tag">✦ Somatic Therapist</span>
+      <span class="credential-tag">✦ Bestselling Author</span>
+      <span class="credential-tag">✦ TEDx Speaker</span>
+      <span class="credential-tag">✦ ICF Accredited</span>
+    </div>
+    <div class="about-quote reveal reveal-delay-4">
+      <p>"I built this masterclass because I believe emotional intelligence isn't a luxury — it's the foundation for everything that actually matters."</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-eyebrow reveal" style="justify-content:center">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Real Transformations</span>
+    </div>
+    <h2 class="section-title reveal reveal-delay-1">Words from our <em>community</em></h2>
+    <p class="section-sub reveal reveal-delay-2">Thousands of women have walked this path. Here are a few of their stories.</p>
+  </div>
+  <div class="testimonials-track-wrap reveal">
+    <div class="testimonials-track" id="testimonials-track">
+      <!-- Cards duplicated for infinite scroll -->
+    </div>
+  </div>
+</section>
+
+<!-- COURSE MODULES -->
+<section class="modules" id="modules">
+  <div class="section-eyebrow reveal">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-eyebrow-text">The Journey</span>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">8 weeks. <em>Infinite</em> transformation.</h2>
+  <p class="section-sub reveal reveal-delay-2">Each module builds upon the last — a carefully woven journey from awareness to mastery.</p>
+
+  <div class="modules-layout">
+    <div class="modules-list reveal">
+      <!-- filled by JS -->
+    </div>
+    <div class="module-detail reveal reveal-delay-2">
+      <div class="module-card-active" id="module-card">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-orb-1"></div>
+  <div class="cta-orb-2"></div>
+  <div class="cta-content">
+    <p class="cta-eyebrow reveal">✦ Begin Your Journey ✦</p>
+    <h2 class="cta-title reveal reveal-delay-1">
+      The life you deserve<br>
+      <em>begins within.</em>
+    </h2>
+    <p class="cta-sub reveal reveal-delay-2">Join 4,000+ women who have stepped into emotional mastery. Next cohort opens soon — secure your place today.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="#" class="btn-gold">Join the Masterclass — ₹12,999</a>
+    </div>
+    <p class="cta-note reveal reveal-delay-4">✦ 30-day money-back guarantee ✦ Lifetime access ✦ Community included</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lumina <em style="font-style:italic">EQ</em></div>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Instagram</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 Lumina EQ. All rights reserved.</span>
+</footer>
+
+<script>
+// ─── LOADER ───
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    document.body.style.overflow = 'auto';
+  }, 1800);
+});
+document.body.style.overflow = 'hidden';
+
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .benefit-card, .module-tab, .testimonial-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+});
+
+// ─── NAV SCROLL ───
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── REVEAL ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── TESTIMONIALS ───
+const testimonials = [
+  { name: "Aarti Mehta", role: "Marketing Director, Mumbai", emoji: "🌸", text: "I used to leave team meetings shaking with frustration. After Week 3, I can feel the emotion rise — and choose how to respond. This changed my leadership completely." },
+  { name: "Sneha Pillai", role: "Entrepreneur, Bangalore", emoji: "🌿", text: "My marriage was at a breaking point. Priya's approach to understanding my own emotional patterns gave me tools I still use every single day, two years later." },
+  { name: "Ritu Sharma", role: "Software Engineer, Pune", emoji: "💫", text: "As someone who 'didn't believe in emotions', this course shattered my assumptions. I'm genuinely happier, more focused, and my team says I'm the best manager they've had." },
+  { name: "Divya Krishnan", role: "Therapist, Chennai", emoji: "🌺", text: "Even as a mental health professional, I learned so much. The somatic tools in Module 5 were unlike anything in my academic training. Extraordinary." },
+  { name: "Ananya Bose", role: "Teacher, Kolkata", emoji: "✨", text: "I signed up to 'fix' my anger issues. What I got was a complete understanding of who I am. The anger was just the surface. Priya helped me go deeper." },
+  { name: "Kavitha Nair", role: "Mother & Artist, Kochi", emoji: "🌙", text: "After losing my mother, I was numb. This masterclass was the first thing that helped me actually feel — and heal. I am eternally grateful." },
+];
+
+const track = document.getElementById('testimonials-track');
+const allCards = [...testimonials, ...testimonials];
+track.innerHTML = allCards.map(t => `
+  <div class="testimonial-card">
+    <div class="testimonial-stars">★★★★★</div>
+    <p class="testimonial-text">"${t.text}"</p>
+    <div class="testimonial-author">
+      <div class="testimonial-avatar">${t.emoji}</div>
+      <div>
+        <div class="testimonial-name">${t.name}</div>
+        <div class="testimonial-role">${t.role}</div>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+// ─── MODULES ───
+const modules = [
+  { num: "01", title: "The Landscape of Emotion", sub: "Week 1 · Foundation", icon: "🗺️", desc: "Begin by mapping your inner emotional world. Understand what emotions truly are, where they live in the body, and why awareness is the master key to everything.", topics: ["Emotion Anatomy", "The Feeling Wheel", "Body Awareness", "Journaling Practice"] },
+  { num: "02", title: "The Art of Self-Awareness", sub: "Week 2 · Recognition", icon: "🪞", desc: "Develop the quiet skill of witnessing yourself without judgment. Learn the difference between being in an emotion and observing it.", topics: ["Mindful Witnessing", "Trigger Mapping", "Pattern Recognition", "Inner Observer"] },
+  { num: "03", title: "Taming the Storm Within", sub: "Week 3 · Regulation", icon: "🌊", desc: "Practical, evidence-based tools for when emotions feel overwhelming. Regulate your nervous system and return to grounded presence — any time, anywhere.", topics: ["Somatic Tools", "Breath Protocols", "Co-Regulation", "The Window of Tolerance"] },
+  { num: "04", title: "The Gift of Empathy", sub: "Week 4 · Connection", icon: "🤝", desc: "True empathy is an skill — not a personality trait. Learn to truly understand others, create psychological safety, and become someone people trust completely.", topics: ["Empathic Listening", "Perspective Taking", "Compassion Fatigue", "Healthy Boundaries"] },
+  { num: "05", title: "Speaking from the Heart", sub: "Week 5 · Expression", icon: "💬", desc: "Language shapes reality. Master emotional vocabulary, nonviolent communication, and the art of saying what you mean — without causing harm.", topics: ["NVC Framework", "Assertive Voice", "Difficult Conversations", "Needs vs. Wants"] },
+  { num: "06", title: "Rewiring Old Stories", sub: "Week 6 · Healing", icon: "🔄", desc: "Many of our emotional patterns were written in childhood. Gently identify and lovingly rewrite the stories that have been quietly running your life.", topics: ["Attachment Styles", "Core Beliefs", "Inner Child Work", "Forgiveness Practice"] },
+  { num: "07", title: "Emotional Leadership", sub: "Week 7 · Mastery", icon: "👑", desc: "Bring everything together. Lead yourself first — in your relationships, career, and community — with the full power of your emotional intelligence.", topics: ["Leading with EQ", "Team Dynamics", "Emotional Culture", "Decision Making"] },
+  { num: "08", title: "Your Emotionally Intelligent Life", sub: "Week 8 · Integration", icon: "🌟", desc: "Design the life you've been preparing for. Create your personal EQ practice and step into ongoing transformation with a community to hold you.", topics: ["Personal EQ Plan", "Ongoing Practice", "Community", "Your Next Chapter"] },
+];
+
+let activeModule = 0;
+const modulesList = document.querySelector('.modules-list');
+const moduleCard = document.getElementById('module-card');
+
+function renderModules() {
+  modulesList.innerHTML = modules.map((m, i) => `
+    <div class="module-tab ${i === activeModule ? 'active' : ''}" data-idx="${i}">
+      <div class="module-tab-num">${m.num}</div>
+      <div class="module-tab-text">
+        <div class="module-tab-title">${m.title}</div>
+        <div class="module-tab-sub">${m.sub}</div>
+      </div>
+    </div>
+  `).join('');
+
+  modulesList.querySelectorAll('.module-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      activeModule = parseInt(tab.dataset.idx);
+      renderModules();
+    });
+    tab.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+    tab.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+  });
+
+  const m = modules[activeModule];
+  moduleCard.innerHTML = `
+    <div class="module-card-icon">${m.icon}</div>
+    <div class="module-card-num">Module ${m.num}</div>
+    <h3 class="module-card-title">${m.title}</h3>
+    <p class="module-card-desc">${m.desc}</p>
+    <div class="module-card-topics">
+      ${m.topics.map(t => `<span class="topic-chip">${t}</span>`).join('')}
+    </div>
+  `;
+}
+renderModules();
+
+// ─── PARALLAX ───
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  document.querySelectorAll('.orb-1, .orb-2').forEach(o => {
+    o.style.transform = `translateY(calc(-50% + ${scrollY * 0.05}px))`;
+  });
+});
+</script>
+</body>
+</html>
